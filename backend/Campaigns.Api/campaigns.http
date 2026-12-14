@@ -1,0 +1,31 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+
+### Create campaign
+POST https://localhost:7043/campaigns
+Content-Type: application/json
+
+{
+  "nom": "Campanya Prova",
+  "pressupostTotal": 100.00,
+  "dataInici": "2026-12-01T00:00:00Z",
+  "dataFi": "2026-12-31T23:59:59Z"
+}
+
+### GetAll campaings
+GET https://localhost:7043/campaigns
+
+### Activate campaign
+PATCH https://localhost:7043/campaigns/9c7c4d2a-a6fb-450b-835a-0c70bcb6af15/status
+Content-Type: application/json
+
+{
+  "estat": "ACTIVA"
+}
+
+### Consume budget
+POST https://localhost:7043/campaigns/9c7c4d2a-a6fb-450b-835a-0c70bcb6af15/consume
+Content-Type: application/json
+
+{
+  "import": 100.00
+}
