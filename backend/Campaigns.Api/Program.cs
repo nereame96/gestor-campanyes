@@ -1,6 +1,7 @@
-using System.Text.Json.Serialization;
 using Campaigns.Api.Data;
+using Campaigns.Api.Services;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +21,8 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
+
+builder.Services.AddScoped<ICampaignService, CampaignService>();
 
 
 var app = builder.Build();
