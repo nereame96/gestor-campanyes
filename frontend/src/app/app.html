@@ -1,0 +1,86 @@
+<div class="container">
+  <h1>Gestor de Campanyes de Màrqueting</h1>
+
+  @if (errorMessage()) {
+    <div class="alert-error">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <section class="card">
+    <h2>Nova Campanya</h2>
+    <form [formGroup]="campaignForm" (ngSubmit)="onCreate()" class="form-row">
+      <div class="field">
+        <label for="nom">Nom</label>
+        <input id="nom" type="text" formControlName="nom" placeholder="Mín. 3 caràcters" />
+      </div>
+
+      <div class="field">
+        <label for="pressupost">Pressupost (€)</label>
+        <input id="pressupost" type="number" formControlName="pressupostTotal" />
+      </div>
+
+      <div class="field">
+        <label for="dataInici">Data inici</label>
+        <input id="dataInici" type="datetime-local" formControlName="dataInici" />
+      </div>
+
+      <div class="field">
+        <label for="dataFi">Data fi</label>
+        <input id="dataFi" type="datetime-local" formControlName="dataFi" />
+      </div>
+
+      <button type="submit" [disabled]="campaignForm.invalid">Crear</button>
+    </form>
+  </section>
+
+  <section class="filter-bar">
+    <label for="statusFilter">Filtrar per estat:</label>
+    <select id="statusFilter" [(ngModel)]="selectedStatus" (change)="loadCampaigns()">
+      <option value="">Totes</option>
+      <option value="ESBORRANY">ESBORRANY</option>
+      <option value="ACTIVA">ACTIVA</option>
+      <option value="PAUSADA">PAUSADA</option>
+      <option value="FINALITZADA">FINALITZADA</option>
+    </select>
+  </section>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Pressupost</th>
+        <th>Vigència (UTC)</th>
+        <th>Estat</th>
+        <th>Accions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (c of campaigns(); track c.id) {
+        <tr>
+          <td>{{ c.nom }}</td>
+          <td>{{ c.pressupostConsumit }} € / {{ c.pressupostTotal }} €</td>
+          <td>{{ c.dataInici | date:'short':'UTC' }} - {{ c.dataFi | date:'short':'UTC' }}</td>
+          <td><strong>{{ c.estat }}</strong></td>
+          <td class="actions">
+            @if (c.estat === 'ESBORRANY' || c.estat === 'PAUSADA') {
+              <button (click)="onChangeStatus(c.id, 'ACTIVA')">Activar</button>
+            }
+            @if (c.estat === 'ACTIVA') {
+              <button (click)="onChangeStatus(c.id, 'PAUSADA')">Pausar</button>
+
+              <span class="consume-box">
+                <input type="number" [(ngModel)]="consumeAmounts[c.id]" aria-label="Import a consumir" placeholder="Import" min="0.01" step="0.01" />
+                <button (click)="onConsume(c.id)">Consumir</button>
+              </span>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5">No hi ha campanyes per mostrar.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
